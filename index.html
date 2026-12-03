@@ -206,8 +206,8 @@
             margin-bottom: 14px; padding: 0 5px; 
         }
         .section-title { 
-            font-size: 14px; color: #f3e5ab; font-weight: 900; display: flex; align-items: center; gap: 8px; 
-            font-family: 'Orbitron', sans-serif; letter-spacing: 1.5px;
+            font-size: 15px; color: #f3e5ab; font-weight: 900; display: flex; align-items: center; gap: 8px; 
+            letter-spacing: 0.5px;
         }
         .section-title.general-title {
             color: #94a3b8;
@@ -219,7 +219,7 @@
             border-top: 1px solid rgba(148, 163, 184, 0.16);
         }
 
-        /* 카테고리 필터 탭 */
+        /* 구분 필터 탭 */
         .filter-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .filter-btn {
             background: rgba(12, 18, 28, 0.9);
@@ -441,7 +441,8 @@
             .tg-icon { width: 12px; height: 12px; }
 
             .section-bar { margin-bottom: 12px; padding: 0 2px; }
-            .section-title { font-size: 11px; color: #f3e5ab; white-space: nowrap; }
+            .section-title { font-size: 13px; color: #f3e5ab; white-space: nowrap; }
+            .section-title.general-title { color: #94a3b8; }
             .filter-btn { padding: 4px 10px; font-size: 11px; }
 
             .banner-grid { grid-template-columns: 1fr; gap: 14px; margin-bottom: 28px; }
@@ -495,14 +496,12 @@
             </a>
         </div>
 
-        <div class="section-bar">
-            <div class="section-title">◆ CERTIFIED PARTNERS</div>
+        <div class="section-bar" id="certifiedBar">
+            <div class="section-title">◆ 레버스 인증업체</div>
             <div class="filter-tabs" id="filterTabs">
                 <button type="button" class="filter-btn active" data-filter="all">전체</button>
                 <button type="button" class="filter-btn" data-filter="certified">공식 인증</button>
-                <button type="button" class="filter-btn" data-filter="casino">카지노</button>
-                <button type="button" class="filter-btn" data-filter="slot">슬롯</button>
-                <button type="button" class="filter-btn" data-filter="event">가입머니·이벤트</button>
+                <button type="button" class="filter-btn" data-filter="general">일반 제휴</button>
             </div>
         </div>
 
@@ -510,7 +509,7 @@
 
         <div class="general-section" id="generalSection" style="display: none;">
             <div class="section-bar">
-                <div class="section-title general-title">◇ GENERAL PARTNERS</div>
+                <div class="section-title general-title">◇ 일반 제휴업체</div>
             </div>
             <div class="banner-grid" id="generalContainer"></div>
         </div>
@@ -679,7 +678,7 @@
             if (safeCode || safeBenefit) {
                 metaHtml = `
                     <div class="banner-meta">
-                        <span class="banner-benefit">${safeBenefit || (isCert ? '레버스 공식 인증업체' : '레버스 일반 제휴업체')}</span>
+                        <span class="banner-benefit">${safeBenefit || (isCert ? '레버스 인증업체' : '레버스 일반 제휴업체')}</span>
                         ${safeCode ? `<button type="button" class="btn-copy-code" data-code="${safeCode}">코드: ${safeCode} 복사</button>` : ''}
                     </div>
                 `;
@@ -722,37 +721,37 @@
             const genContainer = document.getElementById('generalContainer');
             if (!certContainer) return;
 
-            const filtered = activeFilter === 'all'
-                ? allBanners
-                : activeFilter === 'certified'
-                    ? allBanners.filter(b => isCertifiedBanner(b))
-                    : allBanners.filter(b => (b.category || '').toLowerCase() === activeFilter);
-
-            const certList = filtered.filter(b => isCertifiedBanner(b));
-            const genList = activeFilter === 'certified' ? [] : filtered.filter(b => !isCertifiedBanner(b));
+            const certList = activeFilter === 'general' ? [] : allBanners.filter(b => isCertifiedBanner(b));
+            const genList = activeFilter === 'certified' ? [] : allBanners.filter(b => !isCertifiedBanner(b));
 
             document.body.classList.remove('compact-mode');
-            if (filtered.length >= 7) {
+            if (allBanners.length >= 7) {
                 document.body.classList.add('compact-mode');
             }
 
-            const certLayout = applyGridLayout(certContainer, certList.length, true);
-            let certHtml = certList.map(b => buildCardHtml(b, true)).join('');
+            if (activeFilter === 'general') {
+                certContainer.style.display = 'none';
+                certContainer.innerHTML = '';
+            } else {
+                certContainer.style.display = 'grid';
+                const certLayout = applyGridLayout(certContainer, certList.length, true);
+                let certHtml = certList.map(b => buildCardHtml(b, true)).join('');
 
-            for (let i = certList.length; i < certLayout.minSlots; i++) {
-                const num = i + 1;
-                certHtml += `
-                    <div class="banner-card">
-                        <div class="banner-slot">
-                            <a href="https://t.me/LEVERSE_1" target="_blank" rel="noopener noreferrer">
-                                광고주 ${num}번 프리미엄 골드 배너 (입점 문의)
-                                <span>클릭하여 텔레그램 공식 채널로 문의하세요</span>
-                            </a>
+                for (let i = certList.length; i < certLayout.minSlots; i++) {
+                    const num = i + 1;
+                    certHtml += `
+                        <div class="banner-card">
+                            <div class="banner-slot">
+                                <a href="https://t.me/LEVERSE_1" target="_blank" rel="noopener noreferrer">
+                                    광고주 ${num}번 프리미엄 골드 배너 (입점 문의)
+                                    <span>클릭하여 텔레그램 공식 채널로 문의하세요</span>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                `;
+                    `;
+                }
+                certContainer.innerHTML = certHtml;
             }
-            certContainer.innerHTML = certHtml;
 
             if (genSection && genContainer) {
                 if (genList.length > 0) {
