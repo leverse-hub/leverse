@@ -4,12 +4,14 @@
       "title": "신규가입 이벤트",
       "imageUrl": "https://i.ibb.co/G4MrJ9f7/image.png",
       "linkUrl": "https://t.me/leverse_chat",
-      "certified": true
+      "certified": true,
+      "startDate": "2026-11-03"
     },
     {
       "title": "일반 제휴 배너 예시",
       "imageUrl": "https://example.com/banner2.png",
-      "linkUrl": "https://t.me/target_sniper"
+      "linkUrl": "https://t.me/target_sniper",
+      "certified": false
     }
   ]
 }
