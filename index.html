@@ -70,7 +70,7 @@
 
         .header { 
             display: flex; justify-content: space-between; align-items: center; 
-            background: rgba(8, 12, 19, 0.85); backdrop-filter: blur(16px);
+            background: rgba(8, 12, 19, 0.94);
             padding: 14px 28px; border-radius: 14px; 
             border: 1px solid rgba(212, 175, 55, 0.35); 
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(212, 175, 55, 0.05); 
@@ -253,72 +253,18 @@
             box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
         }
 
-        .banner-grid { 
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 36px; 
-        }
+        .banner-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 36px; }
         .banner-grid.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 16px; }
         .banner-grid.cols-4 { grid-template-columns: repeat(4, 1fr); gap: 12px; }
-
-        .banner-card {
-            display: flex; flex-direction: column;
-            background: linear-gradient(135deg, #0a0e17 0%, #131a26 100%); 
-            border: 1px solid rgba(212, 175, 55, 0.35); 
-            border-radius: 12px; overflow: hidden;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 14px rgba(212, 175, 55, 0.08); 
-            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .banner-card.general-card {
-            background: linear-gradient(135deg, #090c12 0%, #10151f 100%);
-            border-color: rgba(148, 163, 184, 0.24);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75);
-        }
-        .banner-card.empty-slot-card {
-            border-style: dashed;
-            border-color: rgba(212, 175, 55, 0.42);
-            background: linear-gradient(135deg, rgba(13, 19, 31, 0.92) 0%, rgba(22, 28, 42, 0.92) 100%);
-        }
-        .banner-card.empty-slot-card:hover .slot-cta-pill {
-            background: linear-gradient(135deg, #ffe57f, #d4af37);
-            color: #030508;
-            border-color: #ffe57f;
-        }
-        .banner-grid.cols-3 .banner-card,
-        .banner-grid.cols-4 .banner-card {
-            border-radius: 9px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
-        }
-        .banner-card:hover { 
-            border-color: #ffd700; 
-            transform: translateY(-4px); 
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.9), 0 0 22px rgba(255, 215, 0, 0.22);
-            z-index: 2; 
-        }
-        .banner-card.general-card:hover {
-            border-color: rgba(203, 213, 225, 0.65);
-            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.85);
-        }
-
-        .banner-slot { 
-            width: 100%; aspect-ratio: 1200 / 400; 
-            position: relative; overflow: hidden;
-        }
-        .banner-slot a { 
-            display: flex; flex-direction: column; align-items: center; justify-content: center; 
-            width: 100%; height: 100%; text-decoration: none; 
-            color: #f3e5ab; font-weight: 800; font-size: 14px; text-align: center; padding: 12px; gap: 6px;
-        }
+        .banner-card { display: flex; flex-direction: column; background: linear-gradient(135deg, #0a0e17 0%, #131a26 100%); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8); }
+        .banner-card.general-card { background: linear-gradient(135deg, #090c12 0%, #10151f 100%); border-color: rgba(148, 163, 184, 0.24); }
+        .banner-card.empty-slot-card { border-style: dashed; border-color: rgba(212, 175, 55, 0.42); background: linear-gradient(135deg, rgba(13, 19, 31, 0.92) 0%, rgba(22, 28, 42, 0.92) 100%); }
+        .banner-card:hover { border-color: #ffd700; }
+        .banner-card.general-card:hover { border-color: rgba(203, 213, 225, 0.65); }
+        .banner-slot { width: 100%; aspect-ratio: 1200 / 400; position: relative; overflow: hidden; }
+        .banner-slot a { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; text-decoration: none; color: #f3e5ab; font-weight: 800; font-size: 14px; text-align: center; padding: 12px; gap: 6px; }
         .banner-slot span { color: #94a3b8; font-size: 11px; font-weight: 500; }
-        .slot-cta-pill {
-            margin-top: 2px;
-            padding: 4px 11px;
-            border-radius: 999px;
-            font-size: 11px !important;
-            font-weight: 800 !important;
-            color: #ffe57f !important;
-            background: rgba(212, 175, 55, 0.14);
-            border: 1px solid rgba(212, 175, 55, 0.45);
-            transition: all 0.2s ease;
-        }
+        .slot-cta-pill { margin-top: 2px; padding: 4px 11px; border-radius: 999px; font-size: 11px !important; font-weight: 800 !important; color: #ffe57f !important; background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.45); }
         .banner-grid.cols-3 .banner-slot a,
         .banner-grid.cols-4 .banner-slot a { font-size: 11.5px; padding: 8px; gap: 3px; }
         .banner-grid.cols-3 .banner-slot span,
@@ -355,13 +301,7 @@
             white-space: nowrap;
         }
 
-        .banner-img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; 
-            display: block; 
-            backface-visibility: hidden;
-        }
+        .banner-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
         .banner-fallback {
             display: flex;
@@ -733,7 +673,7 @@
     <div class="container" id="top">
         <div class="header">
             <a href="./" class="logo">
-                <img src="./crown.png" alt="레버스 LEVERSE 공식 로고" class="custom-crown-img" loading="eager" decoding="sync"> 레버스 LEVERSE OFFICIAL
+                <img src="./crown.png" alt="레버스 LEVERSE 공식 로고" class="custom-crown-img" loading="eager"> 레버스 LEVERSE OFFICIAL
             </a>
             <span class="header-sub">PARTNER LOUNGE</span>
         </div>
@@ -744,7 +684,7 @@
             <div class="hero-desc">검증된 파트너와 전용 코드를 한눈에 확인하고, 제휴·배너 입점을 바로 진행할 수 있습니다.</div>
             
             <div class="trust-badge">
-                <img src="./character-icon.png" alt="레버스 공식 인증 아바타" class="badge-avatar" loading="eager" decoding="sync">
+                <img src="./character-icon.png" alt="레버스 공식 인증 아바타" class="badge-avatar" loading="eager">
                 공식 인증 · 일반 제휴 · 가입코드 원클릭 복사
             </div>
         </div>
@@ -1025,7 +965,7 @@
                         ${badgeHtml}
                         ${daysBadgeHtml}
                         <a href="${link}" target="_blank" rel="noopener noreferrer" style="padding:0;">
-                            <img src="${safeImg}" alt="${safeTitle}" class="banner-img" loading="eager" decoding="sync">
+                            <img src="${safeImg}" alt="${safeTitle}" class="banner-img" loading="eager">
                         </a>
                     </div>
                     ${metaHtml}
@@ -1061,10 +1001,7 @@
             const certList = activeFilter === 'general' ? [] : allBanners.filter(b => isCertifiedBanner(b));
             const genList = activeFilter === 'certified' ? [] : allBanners.filter(b => !isCertifiedBanner(b));
 
-            document.body.classList.remove('compact-mode');
-            if (allBanners.length >= 7) {
-                document.body.classList.add('compact-mode');
-            }
+            document.body.classList.toggle('compact-mode', allBanners.length >= 7);
 
             if (certSection) {
                 if (activeFilter === 'general') {
