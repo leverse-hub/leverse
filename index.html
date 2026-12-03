@@ -108,9 +108,9 @@
             transform: translateY(-2px) scale(1.03);
         }
 
-        .hero-section { text-align: center; margin: 20px 0 42px; position: relative; }
+        .hero-section { text-align: center; margin: 20px 0 36px; position: relative; }
         .hero-section::after {
-            content: ''; position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%);
+            content: ''; position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
             width: 150px; height: 2px; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.6), transparent);
         }
         .hero-category { 
@@ -143,19 +143,93 @@
             flex-shrink: 0;
         }
 
+        /* 실시간 공지 티커 바 */
+        .notice-bar {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            background: rgba(10, 15, 24, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            border-radius: 10px;
+            padding: 10px 16px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+        }
+        .notice-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .live-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+            flex-shrink: 0;
+            animation: livePulse 1.8s infinite ease-in-out;
+        }
+        @keyframes livePulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.6; }
+        }
+        .notice-tag {
+            font-size: 11px; font-weight: 900; color: #030508;
+            background: linear-gradient(135deg, #ffe57f, #d4af37);
+            padding: 2px 8px; border-radius: 4px; flex-shrink: 0;
+        }
+        .notice-text {
+            color: #e2e8f0; font-size: 13px; font-weight: 600;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            transition: opacity 0.25s ease;
+        }
+        .notice-link {
+            color: #f3e5ab; font-size: 12px; font-weight: 800;
+            text-decoration: none; white-space: nowrap; flex-shrink: 0;
+            padding: 4px 10px; border-radius: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: rgba(212, 175, 55, 0.08);
+            transition: all 0.2s ease;
+        }
+        .notice-link:hover {
+            background: rgba(212, 175, 55, 0.22);
+            border-color: #ffd700;
+        }
+
         body.compact-mode .header { margin-bottom: 20px; padding: 12px 24px; }
-        body.compact-mode .hero-section { margin: 12px 0 28px; }
+        body.compact-mode .hero-section { margin: 12px 0 26px; }
         body.compact-mode .hero-section::after { bottom: -14px; }
         body.compact-mode .hero-category { font-size: 11px; margin-bottom: 8px; }
         body.compact-mode .hero-title { font-size: 30px; margin-bottom: 10px; }
         body.compact-mode .hero-desc { font-size: 13.5px; margin-bottom: 10px; }
         
-        .section-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 0 5px; }
+        .section-bar { 
+            display: flex; justify-content: space-between; align-items: center; 
+            flex-wrap: wrap; gap: 10px;
+            margin-bottom: 16px; padding: 0 5px; 
+        }
         .section-title { 
             font-size: 14px; color: #f3e5ab; font-weight: 900; display: flex; align-items: center; gap: 8px; 
             font-family: 'Orbitron', sans-serif; letter-spacing: 1.5px;
         }
-        .section-desc { font-size: 12px; color: #5a6e85; }
+
+        /* 카테고리 필터 탭 */
+        .filter-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .filter-btn {
+            background: rgba(12, 18, 28, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            color: #8c9eb5;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .filter-btn:hover {
+            border-color: rgba(212, 175, 55, 0.65);
+            color: #f3e5ab;
+        }
+        .filter-btn.active {
+            background: linear-gradient(135deg, #ffe57f 0%, #d4af37 100%);
+            color: #030508;
+            border-color: #ffe57f;
+            font-weight: 900;
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+        }
 
         .banner-grid { 
             display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 45px; 
@@ -165,26 +239,30 @@
         .banner-grid.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 16px; }
         .banner-grid.cols-4 { grid-template-columns: repeat(4, 1fr); gap: 12px; }
         
-        .banner-slot { 
+        .banner-card {
+            display: flex; flex-direction: column;
             background: linear-gradient(135deg, #0a0e17 0%, #131a26 100%); 
             border: 1px solid rgba(212, 175, 55, 0.32); 
-            border-radius: 12px; overflow: hidden; aspect-ratio: 1200 / 400; 
-            position: relative; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 14px rgba(212, 175, 55, 0.06); 
+            border-radius: 12px; overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 14px rgba(212, 175, 55, 0.06); 
             transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-            contain: layout size style;
         }
-        .banner-grid.cols-3 .banner-slot,
-        .banner-grid.cols-4 .banner-slot {
+        .banner-grid.cols-3 .banner-card,
+        .banner-grid.cols-4 .banner-card {
             border-radius: 9px;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
         }
-        .banner-slot:hover { 
+        .banner-card:hover { 
             border-color: #ffd700; 
             transform: translateY(-4px); 
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.9), 0 0 22px rgba(255, 215, 0, 0.22);
             z-index: 2; 
         }
 
+        .banner-slot { 
+            width: 100%; aspect-ratio: 1200 / 400; 
+            position: relative; overflow: hidden;
+        }
         .banner-slot a { 
             display: flex; flex-direction: column; align-items: center; justify-content: center; 
             width: 100%; height: 100%; text-decoration: none; 
@@ -202,6 +280,38 @@
             object-fit: cover; 
             display: block; 
             backface-visibility: hidden;
+        }
+
+        /* 배너 하단 가입코드 / 혜택 바 (code 또는 benefit이 있을 때만 표시) */
+        .banner-meta {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 9px 14px;
+            background: rgba(6, 9, 15, 0.95);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            font-size: 12px;
+        }
+        .banner-benefit {
+            color: #cbd5e1; font-weight: 700;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .btn-copy-code {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #f3e5ab;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .btn-copy-code:hover {
+            background: #d4af37;
+            color: #030508;
         }
 
         .recruitment-box { 
@@ -237,6 +347,29 @@
 
         .footer { text-align: center; padding-top: 35px; border-top: 1px solid rgba(255, 255, 255, 0.06); color: #4a5c72; font-size: 12px; line-height: 1.8; }
 
+        /* 토스트 알림 */
+        .toast {
+            position: fixed; bottom: 26px; left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(12, 17, 27, 0.96);
+            border: 1px solid #d4af37;
+            color: #f3e5ab;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 18px rgba(212, 175, 55, 0.35);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            z-index: 999;
+            white-space: nowrap;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
         @media (max-width: 768px) {
             body { padding: 14px 10px; }
             .header { padding: 11px 14px; margin-bottom: 22px; gap: 8px; }
@@ -244,7 +377,7 @@
             .custom-crown-img { width: 22px; height: 22px; flex-shrink: 0; }
             .btn-ad-top { padding: 8px 12px; font-size: 11px; white-space: nowrap; letter-spacing: -0.5px; }
 
-            .hero-section { margin: 16px 0 28px; }
+            .hero-section { margin: 16px 0 26px; }
             .hero-category { font-size: 10px; letter-spacing: 3px; }
             .hero-title { font-size: 23px; letter-spacing: -1px; margin-bottom: 12px; }
             
@@ -259,17 +392,22 @@
             .trust-badge { font-size: 11px; padding: 7px 12px 7px 8px; line-height: 1.35; text-align: left; }
             .badge-avatar { width: 22px; height: 22px; }
 
-            .section-bar { display: flex; flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 2px; }
+            .notice-bar { padding: 8px 11px; margin-bottom: 16px; }
+            .notice-text { font-size: 11.5px; }
+            .notice-link { font-size: 11px; padding: 3px 8px; }
+
+            .section-bar { margin-bottom: 12px; padding: 0 2px; }
             .section-title { font-size: 11px; color: #f3e5ab; white-space: nowrap; }
-            .section-desc { font-size: 10px; color: #5a6e85; white-space: nowrap; }
+            .filter-btn { padding: 4px 10px; font-size: 11px; }
 
             .banner-grid { grid-template-columns: 1fr; gap: 14px; }
             .banner-grid.cols-3,
             .banner-grid.cols-4 { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-            .banner-grid.cols-3 .banner-slot,
-            .banner-grid.cols-4 .banner-slot { border-radius: 7px; }
+            .banner-grid.cols-3 .banner-card,
+            .banner-grid.cols-4 .banner-card { border-radius: 7px; }
             .banner-grid.cols-3 .banner-slot a,
             .banner-grid.cols-4 .banner-slot a { font-size: 9.5px; padding: 4px; }
+            .banner-meta { padding: 7px 10px; font-size: 11px; }
 
             .recruitment-box { flex-direction: column; gap: 20px; text-align: center; padding: 24px 18px; }
             .recruitment-box::after { width: 100%; height: 4px; top: 0; left: 0; }
@@ -298,9 +436,23 @@
             </div>
         </div>
 
+        <div class="notice-bar">
+            <div class="notice-left">
+                <span class="live-dot"></span>
+                <span class="notice-tag">LIVE</span>
+                <span class="notice-text" id="noticeTicker">신규 파트너 입점 및 5USDT 가입머니 이벤트 안내가 진행 중입니다.</span>
+            </div>
+            <a href="https://t.me/LEVERSE_1" target="_blank" rel="noopener noreferrer" class="notice-link">공식 채널 →</a>
+        </div>
+
         <div class="section-bar">
             <div class="section-title">◆ PREFERRED PARTNERS</div>
-            <div class="section-desc">공정한 무작위 로테이션 노출</div>
+            <div class="filter-tabs" id="filterTabs">
+                <button type="button" class="filter-btn active" data-filter="all">전체</button>
+                <button type="button" class="filter-btn" data-filter="casino">카지노</button>
+                <button type="button" class="filter-btn" data-filter="slot">슬롯</button>
+                <button type="button" class="filter-btn" data-filter="event">가입머니·이벤트</button>
+            </div>
         </div>
 
         <div class="banner-grid" id="bannerContainer"></div>
@@ -319,7 +471,65 @@
         </div>
     </div>
 
+    <div class="toast" id="toastMsg">가입코드가 복사되었습니다.</div>
+
     <script>
+        const NOTICES = [
+            "신규 파트너 입점 및 5USDT 가입머니 이벤트 안내가 진행 중입니다.",
+            "모든 파트너사는 자본력 및 무사고 이력 검증 후 공정 로테이션 노출됩니다.",
+            "프리미엄 골드 슬롯 입점 및 제휴 문의는 공식 텔레그램(@LEVERSE_1)으로 접수하세요."
+        ];
+
+        let allBanners = [];
+        let activeFilter = 'all';
+        let toastTimer = null;
+
+        function startNoticeTicker() {
+            const el = document.getElementById('noticeTicker');
+            if (!el || NOTICES.length <= 1) return;
+            let idx = 0;
+            setInterval(() => {
+                el.style.opacity = '0';
+                setTimeout(() => {
+                    idx = (idx + 1) % NOTICES.length;
+                    el.textContent = NOTICES[idx];
+                    el.style.opacity = '1';
+                }, 220);
+            }, 4500);
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById('toastMsg');
+            if (!toast) return;
+            toast.textContent = text;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        function copyCode(code) {
+            if (!code) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code)
+                    .then(() => showToast(`가입코드 [${code}] 복사 완료`))
+                    .catch(() => fallbackCopy(code));
+            } else {
+                fallbackCopy(code);
+            }
+        }
+
+        function fallbackCopy(code) {
+            const temp = document.createElement('input');
+            temp.value = code;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(`가입코드 [${code}] 복사 완료`);
+        }
+
         function normalizeUrl(url) {
             let trimmed = (url || '#').trim();
             if (!trimmed || trimmed === '#') return '#';
@@ -329,10 +539,11 @@
             return trimmed;
         }
 
-        function escapeAttr(val) {
-            return String(val || '레버스 배너')
+        function escapeHtml(val) {
+            return String(val || '')
                 .replace(/&/g, '&amp;')
                 .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
         }
@@ -370,11 +581,16 @@
                 const res = await fetch('./banners.json?t=' + Date.now(), { cache: 'no-store' });
                 const data = await res.json();
                 const rawBanners = Array.isArray(data) ? data : (data.banners || []);
-                const banners = rawBanners.filter(b => b && typeof b.imageUrl === 'string' && b.imageUrl.trim() !== '');
-                renderBanners(banners);
+                allBanners = rawBanners.filter(b => b && typeof b.imageUrl === 'string' && b.imageUrl.trim() !== '');
+                for (let i = allBanners.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [allBanners[i], allBanners[j]] = [allBanners[j], allBanners[i]];
+                }
+                renderBanners();
                 await waitImagesReady(container, 500);
             } catch (e) {
-                renderBanners([]);
+                allBanners = [];
+                renderBanners();
             } finally {
                 requestAnimationFrame(() => {
                     container.classList.add('is-ready');
@@ -382,12 +598,15 @@
             }
         }
 
-        function renderBanners(banners) {
+        function renderBanners() {
             const container = document.getElementById('bannerContainer');
             if (!container) return;
 
-            const list = Array.isArray(banners) ? [...banners] : [];
-            const currentCount = list.length;
+            const filtered = activeFilter === 'all'
+                ? allBanners
+                : allBanners.filter(b => (b.category || 'all').toLowerCase() === activeFilter);
+
+            const currentCount = filtered.length;
 
             container.classList.remove('cols-3', 'cols-4');
             document.body.classList.remove('compact-mode');
@@ -405,25 +624,34 @@
 
             let html = '';
 
-            if (currentCount > 0) {
-                for (let i = currentCount - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [list[i], list[j]] = [list[j], list[i]];
+            filtered.forEach(b => {
+                const link = normalizeUrl(b.linkUrl);
+                const safeTitle = escapeHtml(b.title || '레버스 배너');
+                const safeImg = escapeHtml(b.imageUrl.trim());
+                const safeCode = b.code ? escapeHtml(String(b.code).trim()) : '';
+                const safeBenefit = b.benefit ? escapeHtml(String(b.benefit).trim()) : '';
+
+                let metaHtml = '';
+                if (safeCode || safeBenefit) {
+                    metaHtml = `
+                        <div class="banner-meta">
+                            <span class="banner-benefit">${safeBenefit || '레버스 공식 검증 파트너'}</span>
+                            ${safeCode ? `<button type="button" class="btn-copy-code" data-code="${safeCode}">코드: ${safeCode} 복사</button>` : ''}
+                        </div>
+                    `;
                 }
 
-                list.forEach(b => {
-                    const link = normalizeUrl(b.linkUrl);
-                    const safeTitle = escapeAttr(b.title);
-                    const safeImg = escapeAttr(b.imageUrl.trim());
-                    html += `
+                html += `
+                    <div class="banner-card">
                         <div class="banner-slot">
                             <a href="${link}" target="_blank" rel="noopener noreferrer" style="padding:0;">
                                 <img src="${safeImg}" alt="${safeTitle}" class="banner-img" loading="eager" decoding="sync">
                             </a>
                         </div>
-                    `;
-                });
-            }
+                        ${metaHtml}
+                    </div>
+                `;
+            });
 
             let minSlots = Math.max(cols, currentCount);
             if (minSlots % cols !== 0) {
@@ -433,11 +661,13 @@
             for (let i = currentCount; i < minSlots; i++) {
                 const num = i + 1;
                 html += `
-                    <div class="banner-slot">
-                        <a href="https://t.me/LEVERSE_1" target="_blank" rel="noopener noreferrer">
-                            광고주 ${num}번 프리미엄 골드 배너 (입점 문의)
-                            <span>클릭하여 텔레그램 공식 채널로 문의하세요</span>
-                        </a>
+                    <div class="banner-card">
+                        <div class="banner-slot">
+                            <a href="https://t.me/LEVERSE_1" target="_blank" rel="noopener noreferrer">
+                                광고주 ${num}번 프리미엄 골드 배너 (입점 문의)
+                                <span>클릭하여 텔레그램 공식 채널로 문의하세요</span>
+                            </a>
+                        </div>
                     </div>
                 `;
             }
@@ -445,6 +675,23 @@
             container.innerHTML = html;
         }
 
+        document.getElementById('filterTabs')?.addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-btn');
+            if (!btn) return;
+            document.querySelectorAll('.filter-btn').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            activeFilter = btn.dataset.filter || 'all';
+            renderBanners();
+        });
+
+        document.getElementById('bannerContainer')?.addEventListener('click', (e) => {
+            const copyBtn = e.target.closest('.btn-copy-code');
+            if (!copyBtn) return;
+            e.preventDefault();
+            copyCode(copyBtn.dataset.code);
+        });
+
+        startNoticeTicker();
         loadBanners();
     </script>
 </body>
