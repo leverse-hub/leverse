@@ -102,7 +102,6 @@
             white-space: nowrap;
         }
 
-        /* 간결하고 깔끔한 상단 히어로 */
         .hero-section { text-align: center; margin: 12px 0 28px; position: relative; }
         .hero-section::after {
             content: ''; position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%);
@@ -146,7 +145,7 @@
             border: 1px solid rgba(212, 175, 55, 0.28);
             border-radius: 10px;
             padding: 10px 16px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
         }
         .notice-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -189,6 +188,22 @@
             color: #38bdf8;
         }
 
+        /* 상단 통합 필터 컨트롤 바 */
+        .control-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 10px;
+            margin-bottom: 18px; padding: 8px 12px;
+            background: rgba(10, 14, 22, 0.78);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 10px;
+        }
+        .control-summary {
+            font-size: 12.5px; color: #94a3b8; font-weight: 700;
+        }
+        .control-summary strong {
+            color: #f3e5ab;
+        }
+
         body.compact-mode .header { margin-bottom: 18px; padding: 12px 24px; }
         body.compact-mode .hero-section { margin: 8px 0 22px; }
         body.compact-mode .hero-section::after { bottom: -12px; }
@@ -207,6 +222,9 @@
         }
         .section-title.general-title {
             color: #94a3b8;
+        }
+        .section-count {
+            font-size: 12px; color: #8c9eb5; font-weight: 700;
         }
 
         .general-section {
@@ -242,7 +260,7 @@
         }
 
         .banner-grid { 
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 40px; 
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 36px; 
             opacity: 0; transition: opacity 0.14s ease-out;
         }
         .banner-grid.is-ready { opacity: 1; }
@@ -287,7 +305,7 @@
             width: 100%; height: 100%; text-decoration: none; 
             color: #d4af37; font-weight: bold; font-size: 14px; text-align: center; padding: 12px; gap: 6px;
         }
-        .banner-slot span { color: #5a6e85; font-size: 11px; font-weight: normal; }
+        .banner-slot span { color: #64748b; font-size: 11px; font-weight: normal; }
         .banner-grid.cols-3 .banner-slot a,
         .banner-grid.cols-4 .banner-slot a { font-size: 11.5px; padding: 8px; gap: 3px; }
         .banner-grid.cols-3 .banner-slot span,
@@ -312,6 +330,17 @@
             padding: 3px 8px; border-radius: 5px;
             pointer-events: none;
         }
+        .days-badge {
+            position: absolute; top: 8px; right: 8px; z-index: 3;
+            background: rgba(3, 5, 8, 0.86);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #f3e5ab;
+            font-size: 10px; font-weight: 800;
+            padding: 3px 7px; border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+            pointer-events: none;
+            white-space: nowrap;
+        }
 
         .banner-img { 
             width: 100%; 
@@ -319,6 +348,26 @@
             object-fit: cover; 
             display: block; 
             backface-visibility: hidden;
+        }
+
+        .banner-fallback {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 12px;
+            gap: 4px;
+            color: #e2e8f0;
+            font-size: 13px;
+            font-weight: 800;
+            background: rgba(12, 18, 28, 0.92);
+        }
+        .banner-fallback small {
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 500;
         }
 
         /* 배너 하단 가입코드 / 혜택 바 (code 또는 benefit이 있을 때만 표시) */
@@ -353,10 +402,73 @@
             color: #030508;
         }
 
-        /* 하단 입점 문의 및 푸터 섹션 */
+        /* 하단 비교 안내표, 입점 문의 및 푸터 섹션 */
         .bottom-zone {
             margin-top: 16px;
         }
+        .compare-box {
+            background: rgba(10, 15, 24, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+        }
+        .compare-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .compare-title {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 900;
+            color: #f3e5ab;
+        }
+        .compare-sub {
+            font-size: 12px;
+            color: #8c9eb5;
+        }
+        .compare-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+        .compare-table th,
+        .compare-table td {
+            padding: 11px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            line-height: 1.45;
+        }
+        .compare-table th {
+            color: #f3e5ab;
+            background: rgba(212, 175, 55, 0.08);
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .compare-table td:first-child {
+            color: #cbd5e1;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .compare-table td:nth-child(2) {
+            color: #fff3c4;
+            font-weight: 700;
+        }
+        .compare-table td:nth-child(3) {
+            color: #94a3b8;
+        }
+        .compare-table tr:last-child td {
+            border-bottom: none;
+        }
+
         .recruitment-box { 
             background: linear-gradient(135deg, rgba(10, 15, 24, 0.95) 0%, rgba(18, 25, 38, 0.95) 100%); 
             border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 14px; 
@@ -458,6 +570,98 @@
             color: #52647a;
         }
 
+        /* 우측 세로형 플로팅 배너 (넓은 데스크톱 전용) */
+        .side-floating {
+            position: fixed;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 118px;
+            background: linear-gradient(160deg, rgba(14, 20, 32, 0.96) 0%, rgba(7, 10, 17, 0.98) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14px;
+            padding: 26px 10px 12px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), 0 0 22px rgba(212, 175, 55, 0.18);
+            z-index: 90;
+            text-align: center;
+            display: none;
+        }
+        .side-floating.is-visible {
+            display: block;
+        }
+        .side-floating-close {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: #cbd5e1;
+            font-size: 12px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: inherit;
+        }
+        .side-floating-close:hover {
+            background: rgba(212, 175, 55, 0.25);
+            color: #fff;
+        }
+        .side-floating-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #f3e5ab;
+        }
+        .side-floating-badge {
+            font-size: 10px;
+            font-weight: 900;
+            color: #030508;
+            background: linear-gradient(135deg, #ffe57f, #d4af37);
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+        .side-floating-img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+        .side-floating-title {
+            font-size: 12px;
+            font-weight: 900;
+            line-height: 1.35;
+            word-break: keep-all;
+        }
+        .side-floating-sub {
+            font-size: 10.5px;
+            color: #94a3b8;
+            line-height: 1.35;
+            word-break: keep-all;
+        }
+        .side-floating-cta {
+            width: 100%;
+            margin-top: 2px;
+            padding: 6px 4px;
+            border-radius: 7px;
+            background: rgba(212, 175, 55, 0.16);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #ffe57f;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        @media (max-width: 1439px) {
+            .side-floating { display: none !important; }
+        }
+
         /* 토스트 알림 */
         .toast {
             position: fixed; bottom: 26px; left: 50%;
@@ -511,27 +715,43 @@
             .trust-badge { font-size: 11px; padding: 5px 12px 5px 7px; line-height: 1.3; }
             .badge-avatar { width: 20px; height: 20px; }
 
-            .notice-bar { flex-wrap: wrap; padding: 9px 11px; margin-bottom: 16px; gap: 8px; }
+            .notice-bar { flex-wrap: wrap; padding: 9px 11px; margin-bottom: 14px; gap: 8px; }
             .notice-left { flex: 1 1 100%; align-items: flex-start; }
             .notice-tag { margin-top: 1px; }
             .notice-text { font-size: 12px; line-height: 1.45; white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; }
             .notice-link { margin-left: auto; font-size: 11px; padding: 4px 8px; gap: 4px; }
             .tg-icon { width: 12px; height: 12px; }
 
-            .section-bar { margin-bottom: 12px; padding: 0 2px; }
+            .control-bar { padding: 8px 10px; margin-bottom: 14px; }
+            .control-summary { font-size: 11.5px; }
+
+            .section-bar { margin-bottom: 10px; padding: 0 2px; }
             .section-title { font-size: 13px; color: #f3e5ab; white-space: nowrap; }
             .section-title.general-title { color: #94a3b8; }
-            .filter-btn { padding: 4px 10px; font-size: 11px; }
+            .section-count { font-size: 11px; }
+            .filter-btn { padding: 5px 10px; font-size: 11px; }
 
-            .banner-grid { grid-template-columns: 1fr; gap: 14px; margin-bottom: 24px; }
+            .banner-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 24px; }
             .banner-grid.cols-3,
             .banner-grid.cols-4 { grid-template-columns: repeat(2, 1fr); gap: 8px; }
             .banner-grid.cols-3 .banner-card,
-            .banner-grid.cols-4 .banner-card { border-radius: 7px; }
+            .banner-grid.cols-4 .banner-card { border-radius: 8px; }
             .banner-grid.cols-3 .banner-slot a,
-            .banner-grid.cols-4 .banner-slot a { font-size: 9.5px; padding: 4px; }
-            .cert-badge, .general-badge { font-size: 9px; padding: 2px 6px; top: 6px; left: 6px; }
+            .banner-grid.cols-4 .banner-slot a { font-size: 10px; padding: 6px; }
+            .banner-grid.cols-3 .banner-slot span,
+            .banner-grid.cols-4 .banner-slot span { display: none; }
+            .cert-badge, .general-badge, .days-badge { font-size: 9px; padding: 2px 6px; top: 6px; }
+            .cert-badge, .general-badge { left: 6px; }
+            .days-badge { right: 6px; }
             .banner-meta { padding: 7px 10px; font-size: 11px; }
+            .btn-copy-code { padding: 3px 8px; font-size: 10.5px; }
+
+            .compare-box { padding: 15px 12px; margin-bottom: 14px; }
+            .compare-title { font-size: 13.5px; }
+            .compare-sub { font-size: 11px; }
+            .compare-table { font-size: 11.5px; }
+            .compare-table th,
+            .compare-table td { padding: 9px 8px; }
 
             .recruitment-box { flex-direction: column; gap: 16px; text-align: center; padding: 22px 16px; margin-bottom: 16px; }
             .recruitment-box::after { width: 100%; height: 4px; top: 0; left: 0; }
@@ -578,8 +798,8 @@
             </a>
         </div>
 
-        <div class="section-bar" id="certifiedBar">
-            <div class="section-title">◆ 레버스 인증업체</div>
+        <div class="control-bar">
+            <div class="control-summary" id="filterSummary">전체 파트너 안내 중</div>
             <div class="filter-tabs" id="filterTabs">
                 <button type="button" class="filter-btn active" data-filter="all">전체</button>
                 <button type="button" class="filter-btn" data-filter="certified">공식 인증</button>
@@ -587,16 +807,63 @@
             </div>
         </div>
 
-        <div class="banner-grid" id="certifiedContainer"></div>
+        <div id="certifiedSection">
+            <div class="section-bar" id="certifiedBar">
+                <div class="section-title">◆ 레버스 인증업체</div>
+                <span class="section-count" id="certifiedCount"></span>
+            </div>
+            <div class="banner-grid" id="certifiedContainer"></div>
+        </div>
 
         <div class="general-section" id="generalSection" style="display: none;">
             <div class="section-bar">
                 <div class="section-title general-title">◇ 일반 제휴업체</div>
+                <span class="section-count" id="generalCount"></span>
             </div>
             <div class="banner-grid" id="generalContainer"></div>
         </div>
 
         <div class="bottom-zone" id="inquiry">
+            <section class="compare-box" aria-label="공식 인증 및 일반 제휴 안내표">
+                <div class="compare-head">
+                    <h3 class="compare-title">◆ 파트너 구분 안내표</h3>
+                    <span class="compare-sub">방문자 확인 및 제휴 기준 요약</span>
+                </div>
+                <div class="compare-table-wrap">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>구분 항목</th>
+                                <th>공식 인증 (◆)</th>
+                                <th>일반 제휴 (◇)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>검증 기준</td>
+                                <td>자본력 및 운영 이력 검토 완료</td>
+                                <td>제휴 파트너 등록 및 기본 안내</td>
+                            </tr>
+                            <tr>
+                                <td>메인 배치</td>
+                                <td>상단 인증 구역 우선 배치</td>
+                                <td>하단 일반 제휴 구역 분리 노출</td>
+                            </tr>
+                            <tr>
+                                <td>코드 · 혜택</td>
+                                <td>전용 코드 및 이벤트 혜택 연동 지원</td>
+                                <td>제휴 조건에 따른 안내 문구 제공</td>
+                            </tr>
+                            <tr>
+                                <td>문의 채널</td>
+                                <td>공식 텔레그램(@LEVERSE_1)</td>
+                                <td>공식 텔레그램(@LEVERSE_1)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
             <div class="recruitment-box">
                 <div class="sub-info recruitment-info">
                     <span class="recruitment-tag">PARTNER INQUIRY</span>
@@ -622,6 +889,17 @@
         </div>
     </div>
 
+    <aside class="side-floating" id="sideFloating" aria-label="공식 채널 및 입점 안내">
+        <button type="button" class="side-floating-close" id="closeSideFloating" aria-label="사이드 배너 닫기">×</button>
+        <a href="https://t.me/LEVERSE_1" target="_blank" rel="noopener noreferrer" class="side-floating-link">
+            <span class="side-floating-badge">OFFICIAL</span>
+            <img src="./character-icon.png" alt="레버스 공식 안내" class="side-floating-img">
+            <span class="side-floating-title">레버스 공식 상담</span>
+            <span class="side-floating-sub">파트너 입점 및 이벤트 안내</span>
+            <span class="side-floating-cta">바로 문의 →</span>
+        </a>
+    </aside>
+
     <div class="toast" id="toastMsg">가입코드가 복사되었습니다.</div>
 
     <script>
@@ -630,6 +908,16 @@
             "모든 파트너사는 자본력 및 무사고 이력 검증 후 공정 로테이션 노출됩니다.",
             "프리미엄 골드 슬롯 입점 및 제휴 문의는 공식 텔레그램(@LEVERSE_1)으로 접수하세요."
         ];
+
+        const FLOATING_BANNER = {
+            enabled: true,
+            badge: "OFFICIAL",
+            title: "레버스 공식 상담",
+            sub: "파트너 입점 및 이벤트 안내",
+            cta: "바로 문의 →",
+            imageUrl: "./character-icon.png",
+            linkUrl: "https://t.me/LEVERSE_1"
+        };
 
         let allBanners = [];
         let activeFilter = 'all';
@@ -684,7 +972,7 @@
         function normalizeUrl(url) {
             let trimmed = (url || '#').trim();
             if (!trimmed || trimmed === '#') return '#';
-            if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) {
+            if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://') && !trimmed.startsWith('./') && !trimmed.startsWith('/')) {
                 return 'https://' + trimmed;
             }
             return trimmed;
@@ -701,6 +989,32 @@
 
         function isCertifiedBanner(b) {
             return b && (b.certified === true || b.verified === true);
+        }
+
+        function getDaysBadgeHtml(b) {
+            if (!b || !b.startDate) return '';
+            const raw = String(b.startDate).trim();
+            const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+            if (!match) return '';
+            const startUtc = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+            const now = new Date();
+            const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+            const diffDays = Math.floor((todayUtc - startUtc) / 86400000) + 1;
+            if (!Number.isFinite(diffDays) || diffDays < 1) return '';
+            return `<span class="days-badge">${diffDays}일째</span>`;
+        }
+
+        function bindImageFallbacks(rootEl) {
+            if (!rootEl) return;
+            rootEl.querySelectorAll('img.banner-img').forEach(img => {
+                img.addEventListener('error', () => {
+                    const title = img.getAttribute('alt') || '레버스 파트너';
+                    const fallback = document.createElement('div');
+                    fallback.className = 'banner-fallback';
+                    fallback.innerHTML = `<span>${escapeHtml(title)}</span><small>클릭하여 바로 이동</small>`;
+                    img.replaceWith(fallback);
+                }, { once: true });
+            });
         }
 
         function waitImagesReady(container, maxWaitMs = 500) {
@@ -767,6 +1081,7 @@
             const badgeHtml = isCert
                 ? `<span class="cert-badge">공식 인증</span>`
                 : `<span class="general-badge">일반 제휴</span>`;
+            const daysBadgeHtml = getDaysBadgeHtml(b);
 
             let metaHtml = '';
             if (safeCode || safeBenefit) {
@@ -782,6 +1097,7 @@
                 <div class="banner-card ${isCert ? '' : 'general-card'}">
                     <div class="banner-slot">
                         ${badgeHtml}
+                        ${daysBadgeHtml}
                         <a href="${link}" target="_blank" rel="noopener noreferrer" style="padding:0;">
                             <img src="${safeImg}" alt="${safeTitle}" class="banner-img" loading="eager" decoding="sync">
                         </a>
@@ -810,41 +1126,69 @@
         }
 
         function renderBanners() {
+            const certSection = document.getElementById('certifiedSection');
             const certContainer = document.getElementById('certifiedContainer');
+            const certCountEl = document.getElementById('certifiedCount');
             const genSection = document.getElementById('generalSection');
             const genContainer = document.getElementById('generalContainer');
+            const genCountEl = document.getElementById('generalCount');
+            const summaryEl = document.getElementById('filterSummary');
             if (!certContainer) return;
+
+            const totalCert = allBanners.filter(b => isCertifiedBanner(b)).length;
+            const totalGen = allBanners.filter(b => !isCertifiedBanner(b)).length;
 
             const certList = activeFilter === 'general' ? [] : allBanners.filter(b => isCertifiedBanner(b));
             const genList = activeFilter === 'certified' ? [] : allBanners.filter(b => !isCertifiedBanner(b));
+
+            if (summaryEl) {
+                if (activeFilter === 'certified') {
+                    summaryEl.innerHTML = `<strong>공식 인증</strong> 파트너 안내 중 (${totalCert}곳)`;
+                } else if (activeFilter === 'general') {
+                    summaryEl.innerHTML = `<strong>일반 제휴</strong> 파트너 안내 중 (${totalGen}곳)`;
+                } else {
+                    summaryEl.innerHTML = `<strong>전체</strong> 파트너 안내 중 (인증 ${totalCert} · 일반 ${totalGen})`;
+                }
+            }
+
+            if (certCountEl) {
+                certCountEl.textContent = `${certList.length}개 등록`;
+            }
+            if (genCountEl) {
+                genCountEl.textContent = `${genList.length}개 등록`;
+            }
 
             document.body.classList.remove('compact-mode');
             if (allBanners.length >= 7) {
                 document.body.classList.add('compact-mode');
             }
 
-            if (activeFilter === 'general') {
-                certContainer.style.display = 'none';
-                certContainer.innerHTML = '';
-            } else {
-                certContainer.style.display = 'grid';
-                const certLayout = applyGridLayout(certContainer, certList.length, true);
-                let certHtml = certList.map(b => buildCardHtml(b, true)).join('');
+            if (certSection) {
+                if (activeFilter === 'general') {
+                    certSection.style.display = 'none';
+                    certContainer.innerHTML = '';
+                } else {
+                    certSection.style.display = 'block';
+                    certContainer.style.display = 'grid';
+                    const certLayout = applyGridLayout(certContainer, certList.length, true);
+                    let certHtml = certList.map(b => buildCardHtml(b, true)).join('');
 
-                for (let i = certList.length; i < certLayout.minSlots; i++) {
-                    const num = i + 1;
-                    certHtml += `
-                        <div class="banner-card">
-                            <div class="banner-slot">
-                                <a href="https://t.me/LEVERSE_1" target="_blank" rel="noopener noreferrer">
-                                    광고주 ${num}번 프리미엄 골드 배너 (입점 문의)
-                                    <span>클릭하여 텔레그램 공식 채널로 문의하세요</span>
-                                </a>
+                    for (let i = certList.length; i < certLayout.minSlots; i++) {
+                        const num = i + 1;
+                        certHtml += `
+                            <div class="banner-card">
+                                <div class="banner-slot">
+                                    <a href="https://t.me/LEVERSE_1" target="_blank" rel="noopener noreferrer">
+                                        광고주 ${num}번 프리미엄 골드 배너 (입점 문의)
+                                        <span>클릭하여 텔레그램 공식 채널로 문의하세요</span>
+                                    </a>
+                                </div>
                             </div>
-                        </div>
-                    `;
+                        `;
+                    }
+                    certContainer.innerHTML = certHtml;
+                    bindImageFallbacks(certContainer);
                 }
-                certContainer.innerHTML = certHtml;
             }
 
             if (genSection && genContainer) {
@@ -852,11 +1196,46 @@
                     genSection.style.display = 'block';
                     applyGridLayout(genContainer, genList.length, false);
                     genContainer.innerHTML = genList.map(b => buildCardHtml(b, false)).join('');
+                    bindImageFallbacks(genContainer);
                 } else {
                     genSection.style.display = 'none';
                     genContainer.innerHTML = '';
                 }
             }
+        }
+
+        function initSideFloating() {
+            const box = document.getElementById('sideFloating');
+            const closeBtn = document.getElementById('closeSideFloating');
+            if (!box || !FLOATING_BANNER.enabled) return;
+
+            const linkEl = box.querySelector('.side-floating-link');
+            const badgeEl = box.querySelector('.side-floating-badge');
+            const imgEl = box.querySelector('.side-floating-img');
+            const titleEl = box.querySelector('.side-floating-title');
+            const subEl = box.querySelector('.side-floating-sub');
+            const ctaEl = box.querySelector('.side-floating-cta');
+
+            if (linkEl) linkEl.href = normalizeUrl(FLOATING_BANNER.linkUrl);
+            if (badgeEl) badgeEl.textContent = FLOATING_BANNER.badge || 'OFFICIAL';
+            if (imgEl && FLOATING_BANNER.imageUrl) {
+                imgEl.src = FLOATING_BANNER.imageUrl;
+                imgEl.alt = FLOATING_BANNER.title || '레버스 공식 안내';
+                imgEl.addEventListener('error', () => {
+                    imgEl.style.display = 'none';
+                }, { once: true });
+            }
+            if (titleEl) titleEl.textContent = FLOATING_BANNER.title || '';
+            if (subEl) subEl.textContent = FLOATING_BANNER.sub || '';
+            if (ctaEl) ctaEl.textContent = FLOATING_BANNER.cta || '바로 문의 →';
+
+            box.classList.add('is-visible');
+
+            closeBtn?.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                box.classList.remove('is-visible');
+            });
         }
 
         document.getElementById('filterTabs')?.addEventListener('click', (e) => {
@@ -879,6 +1258,7 @@
             copyCode(copyBtn.dataset.code);
         });
 
+        initSideFloating();
         startNoticeTicker();
         loadBanners();
     </script>
