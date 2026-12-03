@@ -301,8 +301,7 @@
             white-space: nowrap;
         }
 
-        .banner-img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.1s ease; }
-        .banner-img.is-loaded { opacity: 1; }
+        .banner-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
         .banner-fallback {
             display: flex;
@@ -791,6 +790,7 @@
         let allBanners = [];
         let activeFilter = 'all';
         let toastTimer = null;
+        const decodedImageCache = new Map();
 
         function setMultilineText(el, text) {
             if (!el) return;
@@ -901,24 +901,68 @@
             return `<span class="days-badge">${diffDays}일째</span>`;
         }
 
-        function bindImageFallbacks(rootEl) {
+        function preloadAndDecodeImage(src) {
+            const key = normalizeUrl(src);
+            if (!key || key === '#') return Promise.resolve({ ok: false });
+            if (decodedImageCache.has(key)) {
+                return decodedImageCache.get(key);
+            }
+
+            const promise = new Promise((resolve) => {
+                const pre = new Image();
+                pre.decoding = 'async';
+                pre.onload = () => {
+                    if (typeof pre.decode === 'function') {
+                        pre.decode()
+                            .then(() => resolve({ ok: true, src: key }))
+                            .catch(() => resolve({ ok: true, src: key }));
+                    } else {
+                        resolve({ ok: true, src: key });
+                    }
+                };
+                pre.onerror = () => resolve({ ok: false, src: key });
+                pre.src = key;
+            });
+
+            decodedImageCache.set(key, promise);
+            return promise;
+        }
+
+        function hydrateDecodedBanners(rootEl) {
             if (!rootEl) return;
-            rootEl.querySelectorAll('img.banner-img').forEach(img => {
-                const reveal = () => img.classList.add('is-loaded');
-                if (img.complete && img.naturalWidth > 0) {
-                    reveal();
-                } else {
-                    img.addEventListener('load', reveal, { once: true });
-                }
-                img.addEventListener('error', () => {
-                    const card = img.closest('.banner-card');
-                    if (card) card.querySelectorAll('.days-badge').forEach(el => el.remove());
-                    const title = img.getAttribute('alt') || '레버스 파트너';
-                    const fallback = document.createElement('div');
-                    fallback.className = 'banner-fallback';
-                    fallback.innerHTML = `<span>${escapeHtml(title)}</span><small>클릭하여 바로 이동</small>`;
-                    img.replaceWith(fallback);
-                }, { once: true });
+            rootEl.querySelectorAll('.banner-slot[data-img-src]').forEach((slot) => {
+                const rawSrc = slot.getAttribute('data-img-src') || '';
+                const title = slot.getAttribute('data-img-title') || '레버스 파트너';
+                const link = slot.getAttribute('data-img-link') || '#';
+
+                preloadAndDecodeImage(rawSrc).then((result) => {
+                    if (!slot.isConnected) return;
+                    if (result.ok) {
+                        const anchor = document.createElement('a');
+                        anchor.href = link;
+                        anchor.target = '_blank';
+                        anchor.rel = 'noopener noreferrer';
+                        anchor.style.padding = '0';
+
+                        const img = document.createElement('img');
+                        img.src = escapeHtml(rawSrc);
+                        img.alt = title;
+                        img.className = 'banner-img';
+                        img.loading = 'eager';
+                        img.addEventListener('error', () => {
+                            const card = slot.closest('.banner-card');
+                            if (card) card.querySelectorAll('.days-badge').forEach((el) => el.remove());
+                            slot.innerHTML = `<div class="banner-fallback"><span>${escapeHtml(title)}</span><small>클릭하여 바로 이동</small></div>`;
+                        }, { once: true });
+
+                        anchor.appendChild(img);
+                        slot.appendChild(anchor);
+                    } else {
+                        const card = slot.closest('.banner-card');
+                        if (card) card.querySelectorAll('.days-badge').forEach((el) => el.remove());
+                        slot.innerHTML = `<div class="banner-fallback"><span>${escapeHtml(title)}</span><small>클릭하여 바로 이동</small></div>`;
+                    }
+                });
             });
         }
 
@@ -966,12 +1010,9 @@
 
             return `
                 <div class="banner-card ${isCert ? '' : 'general-card'}">
-                    <div class="banner-slot">
+                    <div class="banner-slot" data-img-src="${safeImg}" data-img-title="${safeTitle}" data-img-link="${escapeHtml(link)}">
                         ${badgeHtml}
                         ${daysBadgeHtml}
-                        <a href="${link}" target="_blank" rel="noopener noreferrer" style="padding:0;">
-                            <img src="${safeImg}" alt="${safeTitle}" class="banner-img" loading="eager">
-                        </a>
                     </div>
                     ${metaHtml}
                 </div>
@@ -1033,7 +1074,7 @@
                         `;
                     }
                     certContainer.innerHTML = certHtml;
-                    bindImageFallbacks(certContainer);
+                    hydrateDecodedBanners(certContainer);
                 }
             }
 
@@ -1042,7 +1083,7 @@
                     genSection.style.display = 'block';
                     applyGridLayout(genContainer, genList.length, false);
                     genContainer.innerHTML = genList.map(b => buildCardHtml(b, false)).join('');
-                    bindImageFallbacks(genContainer);
+                    hydrateDecodedBanners(genContainer);
                 } else {
                     genSection.style.display = 'none';
                     genContainer.innerHTML = '';
