@@ -18,12 +18,17 @@
         .checkbox-row { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; cursor: pointer; }
         .checkbox-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: #ffd700; cursor: pointer; }
         .checkbox-row span { color: #f3e5ab; font-size: 13.5px; font-weight: bold; }
+        .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
         .btn { background: linear-gradient(135deg, #ffd700, #b8860b); color: #111; border: none; padding: 12px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; }
+        .btn-sub { background: #263244; color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.16); padding: 12px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; }
         .btn-reset { background: #e74c3c; color: white; padding: 8px 15px; border-radius: 6px; border: none; cursor: pointer; font-weight: bold; }
+        .btn-move { background: #1f2937; color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.18); padding: 6px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; }
+        .btn-edit { background: #1e3a5f; color: #93c5fd; border: 1px solid rgba(147, 197, 253, 0.35); padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
         .btn-toggle { background: #2c3e50; color: #ffd700; border: 1px solid rgba(255, 215, 0, 0.35); padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
         .btn-danger { background: #e74c3c; color: white; padding: 6px 12px; border-radius: 4px; border: none; cursor: pointer; font-size: 12px; }
         .banner-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #181f2c; padding: 12px 15px; border-radius: 6px; margin-bottom: 10px; border: 1px solid rgba(255, 215, 0, 0.1); }
-        .item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .banner-item.editing { border-color: #60a5fa; box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.35); }
+        .item-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
         .badge-cert { display: inline-block; background: rgba(255, 215, 0, 0.18); color: #ffd700; border: 1px solid rgba(255, 215, 0, 0.45); font-size: 11px; font-weight: bold; padding: 2px 7px; border-radius: 4px; margin-left: 6px; }
         .badge-gen { display: inline-block; background: rgba(138, 153, 173, 0.15); color: #cbd5e1; border: 1px solid rgba(138, 153, 173, 0.3); font-size: 11px; padding: 2px 7px; border-radius: 4px; margin-left: 6px; }
         .badge-date { display: inline-block; background: rgba(46, 204, 113, 0.14); color: #6ee7b7; border: 1px solid rgba(46, 204, 113, 0.35); font-size: 11px; padding: 2px 7px; border-radius: 4px; margin-left: 6px; }
@@ -58,7 +63,7 @@
         </div>
 
         <div class="card">
-            <h3 style="margin-top:0; color:#ffd700; font-size:16px;">+ 새 배너 추가</h3>
+            <h3 id="formHeading" style="margin-top:0; color:#ffd700; font-size:16px;">+ 새 배너 추가</h3>
             <div class="form-group">
                 <label>광고주 / 배너 제목</label>
                 <input type="text" id="title" placeholder="예: 신규가입 이벤트">
@@ -89,13 +94,16 @@
                 <input type="checkbox" id="isCertified" checked>
                 <span>공식 인증업체로 등록 (체크 해제 시 일반 제휴 배너로 분류)</span>
             </label>
-            <button class="btn" id="submitBtn" onclick="addBanner()">배너 등록 및 banners.json 다운로드</button>
+            <div class="btn-row">
+                <button class="btn" id="submitBtn" onclick="saveBannerForm()">배너 등록 및 banners.json 다운로드</button>
+                <button type="button" class="btn-sub" id="cancelEditBtn" style="display: none;" onclick="cancelEdit()">수정 취소</button>
+            </div>
             <div id="statusMsg" class="msg"></div>
         </div>
 
         <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-                <h3 style="margin:0; color:#ffd700; font-size:16px;">📋 현재 등록된 배너 목록</h3>
+                <h3 id="listHeading" style="margin:0; color:#ffd700; font-size:16px;">📋 현재 등록된 배너 목록</h3>
                 <button class="btn-reset" onclick="resetDB()">전체 초기화</button>
             </div>
             <div id="bannerList">불러오는 중...</div>
@@ -105,6 +113,7 @@
     <script>
         const ADMIN_PW = "5711";
         let currentBanners = [];
+        let editingIndex = null;
 
         function getTodayYmd() {
             const now = new Date();
@@ -140,7 +149,7 @@
 
         async function loadBanners() {
             try {
-                const res = await fetch('./banners.json?t=' + Date.now());
+                const res = await fetch('./banners.json?t=' + Date.now(), { cache: 'no-store' });
                 if (res.ok) {
                     const data = await res.json();
                     currentBanners = Array.isArray(data) ? data : (data.banners || []);
@@ -153,6 +162,10 @@
 
         function renderAdminList() {
             const listEl = document.getElementById('bannerList');
+            const headingEl = document.getElementById('listHeading');
+            if (headingEl) {
+                headingEl.textContent = `📋 현재 등록된 배너 목록 (${currentBanners.length}개)`;
+            }
             if (currentBanners.length === 0) {
                 listEl.innerHTML = '<span style="color:#8a99ad;">등록된 배너가 없습니다. 새 배너를 등록해주세요.</span>';
                 return;
@@ -173,19 +186,72 @@
                 ].filter(Boolean).join(' · ');
 
                 html += `
-                    <div class="banner-item">
+                    <div class="banner-item ${editingIndex === index ? 'editing' : ''}">
                         <div>
-                            <strong style="color:#fff;">${b.title || '제목 없음'}</strong>${badge}${dateBadge}<br>
+                            <strong style="color:#fff;">${index + 1}. ${b.title || '제목 없음'}</strong>${badge}${dateBadge}<br>
                             <span style="color:#7a8b9e; font-size:11px;">${extraInfo || '링크 없음'}</span>
                         </div>
                         <div class="item-actions">
-                            <button class="btn-toggle" onclick="toggleCertified(${index})">${isCert ? '일반으로 변경' : '인증으로 변경'}</button>
-                            <button class="btn-danger" onclick="deleteBanner(${index})">삭제</button>
+                            <button type="button" class="btn-move" onclick="moveBanner(${index}, -1)" ${index === 0 ? 'disabled' : ''}>▲</button>
+                            <button type="button" class="btn-move" onclick="moveBanner(${index}, 1)" ${index === currentBanners.length - 1 ? 'disabled' : ''}>▼</button>
+                            <button type="button" class="btn-edit" onclick="startEditBanner(${index})">수정</button>
+                            <button type="button" class="btn-toggle" onclick="toggleCertified(${index})">${isCert ? '일반으로 변경' : '인증으로 변경'}</button>
+                            <button type="button" class="btn-danger" onclick="deleteBanner(${index})">삭제</button>
                         </div>
                     </div>
                 `;
             });
             listEl.innerHTML = html;
+        }
+
+        function moveBanner(index, delta) {
+            const targetIndex = index + delta;
+            if (targetIndex < 0 || targetIndex >= currentBanners.length) return;
+            const temp = currentBanners[index];
+            currentBanners[index] = currentBanners[targetIndex];
+            currentBanners[targetIndex] = temp;
+            if (editingIndex === index) editingIndex = targetIndex;
+            else if (editingIndex === targetIndex) editingIndex = index;
+            saveAndDownload('배너 순서가 변경되었습니다.');
+        }
+
+        function startEditBanner(index) {
+            const target = currentBanners[index];
+            if (!target) return;
+            editingIndex = index;
+
+            document.getElementById('title').value = target.title || '';
+            document.getElementById('imageUrl').value = target.imageUrl || '';
+            document.getElementById('linkUrl').value = target.linkUrl || '';
+            document.getElementById('code').value = target.code || '';
+            document.getElementById('benefit').value = target.benefit || '';
+            document.getElementById('startDate').value = target.startDate || '';
+            document.getElementById('isCertified').checked = Boolean(target.certified || target.verified);
+
+            document.getElementById('formHeading').textContent = `✏️ ${index + 1}번 배너 수정 중`;
+            document.getElementById('submitBtn').textContent = '수정 반영 및 banners.json 다운로드';
+            document.getElementById('cancelEditBtn').style.display = 'inline-block';
+            renderAdminList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelEdit() {
+            editingIndex = null;
+            document.getElementById('formHeading').textContent = '+ 새 배너 추가';
+            document.getElementById('submitBtn').textContent = '배너 등록 및 banners.json 다운로드';
+            document.getElementById('cancelEditBtn').style.display = 'none';
+            clearForm();
+            renderAdminList();
+        }
+
+        function clearForm() {
+            document.getElementById('title').value = '';
+            document.getElementById('imageUrl').value = '';
+            document.getElementById('linkUrl').value = '';
+            document.getElementById('code').value = '';
+            document.getElementById('benefit').value = '';
+            document.getElementById('startDate').value = '';
+            document.getElementById('isCertified').checked = true;
         }
 
         function toggleCertified(index) {
@@ -197,10 +263,10 @@
             if (!target.startDate) {
                 target.startDate = getTodayYmd();
             }
-            saveAndDownload();
+            saveAndDownload('인증 구분이 변경되었습니다.');
         }
 
-        async function addBanner() {
+        function saveBannerForm() {
             const title = document.getElementById('title').value.trim();
             const imageUrl = document.getElementById('imageUrl').value.trim();
             const linkUrl = document.getElementById('linkUrl').value.trim();
@@ -214,35 +280,53 @@
                 return;
             }
 
-            const validDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : getTodayYmd();
+            const existingDate = (editingIndex !== null && currentBanners[editingIndex]?.startDate)
+                ? currentBanners[editingIndex].startDate
+                : getTodayYmd();
+            const validDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : existingDate;
 
-            const newItem = {
+            const item = {
                 title: title || '제목 없음',
                 imageUrl: imageUrl,
                 linkUrl: linkUrl || '#',
                 certified: certified,
                 startDate: validDate
             };
-            if (code) newItem.code = code;
-            if (benefit) newItem.benefit = benefit;
+            if (code) item.code = code;
+            if (benefit) item.benefit = benefit;
 
-            currentBanners.push(newItem);
-            saveAndDownload();
+            if (editingIndex !== null && currentBanners[editingIndex]) {
+                currentBanners[editingIndex] = item;
+                editingIndex = null;
+                document.getElementById('formHeading').textContent = '+ 새 배너 추가';
+                document.getElementById('submitBtn').textContent = '배너 등록 및 banners.json 다운로드';
+                document.getElementById('cancelEditBtn').style.display = 'none';
+                saveAndDownload('배너 정보가 수정되었습니다.');
+            } else {
+                currentBanners.push(item);
+                saveAndDownload('새 배너가 추가되었습니다.');
+            }
         }
 
         function deleteBanner(index) {
             if (!confirm('정말 삭제하시겠습니까?')) return;
             currentBanners.splice(index, 1);
-            saveAndDownload();
+            if (editingIndex === index) {
+                cancelEdit();
+            } else if (editingIndex !== null && editingIndex > index) {
+                editingIndex -= 1;
+            }
+            saveAndDownload('배너가 삭제되었습니다.');
         }
 
         function resetDB() {
             if (!confirm('정말 초기화하시겠습니까?')) return;
             currentBanners = [];
-            saveAndDownload();
+            cancelEdit();
+            saveAndDownload('전체 목록이 초기화되었습니다.');
         }
 
-        function saveAndDownload() {
+        function saveAndDownload(prefixText = '배너가 저장되었습니다.') {
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ banners: currentBanners }, null, 2));
             const downloadAnchor = document.createElement('a');
             downloadAnchor.setAttribute("href", dataStr);
@@ -254,15 +338,11 @@
             renderAdminList();
 
             const msgEl = document.getElementById('statusMsg');
-            msgEl.textContent = '배너가 저장되었습니다! 다운로드된 banners.json 파일을 깃허브에 업로드(Commit)해주세요.';
+            msgEl.textContent = `${prefixText} 다운로드된 banners.json 파일을 깃허브에 업로드(Commit)해주세요.`;
 
-            document.getElementById('title').value = '';
-            document.getElementById('imageUrl').value = '';
-            document.getElementById('linkUrl').value = '';
-            document.getElementById('code').value = '';
-            document.getElementById('benefit').value = '';
-            document.getElementById('startDate').value = '';
-            document.getElementById('isCertified').checked = true;
+            if (editingIndex === null) {
+                clearForm();
+            }
         }
     </script>
 </body>
