@@ -522,10 +522,10 @@
             color: #52647a;
         }
 
-        /* 좌측 세로형 플로팅 배너 (1440px 이상 데스크톱 전용) */
+        /* 중앙 1200px 컨테이너 왼쪽 옆에 딱 붙는 플로팅 배너 */
         .side-floating {
             position: fixed;
-            left: 16px;
+            left: calc(50% - 600px - 148px);
             top: 50%;
             transform: translateY(-50%);
             width: 136px;
@@ -636,7 +636,7 @@
             letter-spacing: 0.3px;
         }
 
-        @media (max-width: 1439px) {
+        @media (max-width: 1519px) {
             .side-floating { display: none !important; }
         }
 
@@ -930,11 +930,22 @@
                 .replace(/>/g, '&gt;');
         }
 
+        function isValidBanner(b) {
+            return Boolean(
+                b &&
+                typeof b.imageUrl === 'string' &&
+                b.imageUrl.trim() !== '' &&
+                typeof b.title === 'string' &&
+                b.title.trim() !== ''
+            );
+        }
+
         function isCertifiedBanner(b) {
             return b && (b.certified === true || b.verified === true);
         }
 
         function getDaysBadgeHtml(b) {
+            if (!isValidBanner(b)) return '';
             const raw = (b && b.startDate) ? String(b.startDate).trim() : DEFAULT_START_DATE;
             const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
             if (!match) return '';
@@ -950,6 +961,8 @@
             if (!rootEl) return;
             rootEl.querySelectorAll('img.banner-img').forEach(img => {
                 img.addEventListener('error', () => {
+                    const card = img.closest('.banner-card');
+                    if (card) card.querySelectorAll('.days-badge').forEach(el => el.remove());
                     const title = img.getAttribute('alt') || '레버스 파트너';
                     const fallback = document.createElement('div');
                     fallback.className = 'banner-fallback';
@@ -993,7 +1006,7 @@
                 const res = await fetch('./banners.json?t=' + Date.now(), { cache: 'no-store' });
                 const data = await res.json();
                 const rawBanners = Array.isArray(data) ? data : (data.banners || []);
-                allBanners = rawBanners.filter(b => b && typeof b.imageUrl === 'string' && b.imageUrl.trim() !== '');
+                allBanners = rawBanners.filter(isValidBanner);
                 for (let i = allBanners.length - 1; i > 0; i--) {
                     const j = Math.floor(Math.random() * (i + 1));
                     [allBanners[i], allBanners[j]] = [allBanners[j], allBanners[i]];
@@ -1015,8 +1028,9 @@
         }
 
         function buildCardHtml(b, isCert) {
+            if (!isValidBanner(b)) return '';
             const link = normalizeUrl(b.linkUrl);
-            const safeTitle = escapeHtml(b.title || '레버스 배너');
+            const safeTitle = escapeHtml(b.title.trim());
             const safeImg = escapeHtml(b.imageUrl.trim());
             const safeCode = b.code ? escapeHtml(String(b.code).trim()) : '';
             const safeBenefit = b.benefit ? escapeHtml(String(b.benefit).trim()) : '';
