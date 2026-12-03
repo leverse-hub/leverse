@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>레버스 (LEVERSE OFFICIAL) - 메이저 카지노 & 슬롯 공식 파트너 센터</title>
+    <link rel="icon" type="image/png" href="./crown.png">
 
     <meta name="google-site-verification" content="sT7_oWIp5EdrxZcALpAFal3n-ZjxhugKaCWK-38z4uI" />
     
@@ -269,8 +270,6 @@
             .banner-grid.cols-4 .banner-slot { border-radius: 7px; }
             .banner-grid.cols-3 .banner-slot a,
             .banner-grid.cols-4 .banner-slot a { font-size: 9.5px; padding: 4px; }
-            .banner-grid.cols-3 .banner-slot span,
-            .banner-grid.cols-4 .banner-slot span { display: none; }
 
             .recruitment-box { flex-direction: column; gap: 20px; text-align: center; padding: 24px 18px; }
             .recruitment-box::after { width: 100%; height: 4px; top: 0; left: 0; }
@@ -285,7 +284,7 @@
             <a href="./" class="logo">
                 <img src="./crown.png" alt="레버스 LEVERSE 공식 로고" class="custom-crown-img" loading="eager" decoding="sync"> 레버스 LEVERSE OFFICIAL
             </a>
-            <a href="https://t.me/LEVERSE_1" target="_blank" class="btn-ad-top">배너 광고 문의</a>
+            <a href="https://t.me/LEVERSE_1" target="_blank" rel="noopener noreferrer" class="btn-ad-top">배너 광고 문의</a>
         </div>
 
         <div class="hero-section">
@@ -311,7 +310,7 @@
                 <h4>레버스 실시간 입점 광고주 모집 중</h4>
                 <p>권장 이미지 크기는 1200 x 400px입니다. PC와 모바일 모든 환경에 최적화된 최상위 골드 슬롯을 제공합니다.</p>
             </div>
-            <a href="https://t.me/LEVERSE_1" target="_blank" class="btn-apply">배너 광고 문의 →</a>
+            <a href="https://t.me/LEVERSE_1" target="_blank" rel="noopener noreferrer" class="btn-apply">배너 광고 문의 →</a>
         </div>
 
         <div class="footer">
@@ -328,6 +327,14 @@
                 return 'https://' + trimmed;
             }
             return trimmed;
+        }
+
+        function escapeAttr(val) {
+            return String(val || '레버스 배너')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
         }
 
         function waitImagesReady(container, maxWaitMs = 500) {
@@ -362,7 +369,8 @@
             try {
                 const res = await fetch('./banners.json?t=' + Date.now(), { cache: 'no-store' });
                 const data = await res.json();
-                const banners = Array.isArray(data) ? data : (data.banners || []);
+                const rawBanners = Array.isArray(data) ? data : (data.banners || []);
+                const banners = rawBanners.filter(b => b && typeof b.imageUrl === 'string' && b.imageUrl.trim() !== '');
                 renderBanners(banners);
                 await waitImagesReady(container, 500);
             } catch (e) {
@@ -405,10 +413,12 @@
 
                 list.forEach(b => {
                     const link = normalizeUrl(b.linkUrl);
+                    const safeTitle = escapeAttr(b.title);
+                    const safeImg = escapeAttr(b.imageUrl.trim());
                     html += `
                         <div class="banner-slot">
-                            <a href="${link}" target="_blank" style="padding:0;">
-                                <img src="${b.imageUrl}" alt="${b.title || '레버스 배너'}" class="banner-img" loading="eager" decoding="sync">
+                            <a href="${link}" target="_blank" rel="noopener noreferrer" style="padding:0;">
+                                <img src="${safeImg}" alt="${safeTitle}" class="banner-img" loading="eager" decoding="sync">
                             </a>
                         </div>
                     `;
@@ -424,7 +434,7 @@
                 const num = i + 1;
                 html += `
                     <div class="banner-slot">
-                        <a href="https://t.me/LEVERSE_1" target="_blank">
+                        <a href="https://t.me/LEVERSE_1" target="_blank" rel="noopener noreferrer">
                             광고주 ${num}번 프리미엄 골드 배너 (입점 문의)
                             <span>클릭하여 텔레그램 공식 채널로 문의하세요</span>
                         </a>
